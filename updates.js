@@ -19,4 +19,58 @@ document.querySelector('.sidebar-updates').innerHTML = `
     <li><span class="update-date"><div data-i18n-html="sept">Sept.</div> 7, 2026</span><div data-i18n-html="upd2">Website opened</div></li>
     <li><span class="update-date"><div data-i18n-html="sept">Sept.</div> 7, 2026</span><div data-i18n-html="upd1">Welcome to the UMN Touhou Club!</div></li>
   </ul>
+  <button type="button" class="update-more-btn" data-i18n="updates_show_more">Show more</button>
 `;
+
+(function () {
+  const sidebar = document.querySelector('.sidebar-updates');
+  const list = sidebar.querySelector('.update-list');
+  const button = sidebar.querySelector('.update-more-btn');
+  const visibleCount = 20;
+  const items = Array.from(list.children);
+
+  if (items.length <= visibleCount) {
+    button.remove();
+    return;
+  }
+
+  items.slice(visibleCount).forEach(li => li.classList.add('update-extra'));
+
+  let overlay = null;
+
+  function onKey(e) {
+    if (e.key === 'Escape') closeModal();
+  }
+
+  function closeModal() {
+    if (!overlay) return;
+    overlay.remove();
+    overlay = null;
+    document.body.classList.remove('update-modal-open');
+    document.removeEventListener('keydown', onKey);
+    button.focus();
+  }
+
+  function openModal() {
+    overlay = document.createElement('div');
+    overlay.className = 'update-modal-overlay';
+    overlay.innerHTML = `
+      <div class="update-modal" role="dialog" aria-modal="true">
+        <button type="button" class="update-modal-close" aria-label="Close">&times;</button>
+        <h2 class="sidebar-title">Updates</h2>
+      </div>
+    `;
+    const full = list.cloneNode(true);
+    full.querySelectorAll('.update-extra').forEach(li => li.classList.remove('update-extra'));
+    overlay.querySelector('.update-modal').appendChild(full);
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay || e.target.closest('.update-modal-close')) closeModal();
+    });
+    document.body.appendChild(overlay);
+    document.body.classList.add('update-modal-open');
+    document.addEventListener('keydown', onKey);
+    overlay.querySelector('.update-modal-close').focus();
+  }
+
+  button.addEventListener('click', openModal);
+})();

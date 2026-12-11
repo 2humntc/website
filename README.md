@@ -1,5 +1,14 @@
 # Want to contribute to the website? Please read this!
 
+Run the command to start it locally
+```
+# Windows
+python -m http.server 8000
+
+# MAC
+python3 -m http.server 8000
+```
+
 - [a. Want to add art](#a-want-to-add-arts)
 - [b. Want to add event photos and notes](#b-want-to-add-event-photos-and-notes)
 - [c. Want to add content for updates (sidebar)](#c-want-to-add-content-for-updates-sidebar)
@@ -12,13 +21,13 @@
 
 ### How to add art in main page
 
-1. Make your file's name as {author}_{name}.png or {author}_{name}.jpg
+1. Make your file's name as {author}\_{name}.png or {author}\_{name}.jpg
 2. Put the file under the `imgs/`
-3. Copy and paste the name({author}_{name}.{format}) to the `imgs.csv`, it will automatically extract the name and show on the main page
+3. Copy and paste the name({author}\_{name}.{format}) to the `imgs.csv`, it will automatically extract the name and show on the main page
 
 ### How to add art in art page
 
-1. Make your file's name as {author}_{name}.png or {author}_{name}.jpg
+1. Make your file's name as {author}\_{name}.png or {author}\_{name}.jpg
 2. Put the file under the `imgs/`
 3. Add the code in `pages/faa.html`, put the code within `<div class="gallery-grid">`, keep the code as the following format(alt can be blank):
 ```
@@ -147,9 +156,42 @@ and add the translaton, for example:
 
 1. put the file under `credits/`
 2. Add the code in `pages/credits.html`, put the code under `<section class="main-content">`, keep the code as the following format:
+
+If you have your personal link and want to put your icon:
 ```
-<a href="{link}" class="profile-card" target="_blank">
-  <img src="../credits/{img}.png" alt="Profile" />
-  <span class="profile-name">{name}</span>
-</a>
+<section class="main-content">
+  <a href="{link}" class="profile-card" target="_blank">
+    <img src="../credits/{img}.png" alt="Profile" />
+    <span class="profile-name">{name}</span>
+  </a>
+</section>
+```
+
+Or if you do not have a personal link but have an icon:
+
+```
+<section class="main-content">
+  <div class="profile-card">
+    <img src="../credits/{img}.png" alt="Profile" />
+    <span class="profile-name">{name}</span>
+  </div>
+</section>
+```
+
+Or just a link and description:
+
+```
+<section class="main-content">
+  <h2><a href="{link}" target="_blank" rel="noopener">{name}</a></h2>
+  <p>{context}</p>
+</section>
+```
+
+Or just simply put this:
+
+```
+<section class="main-content">
+    <h2>{name}</h2>
+    <p>{context}</p>
+</section>
 ```
