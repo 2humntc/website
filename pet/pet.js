@@ -1,5 +1,5 @@
 (function () {
-    const ART_FOLDER = "/pet/aya/";
+    const ART_FOLDER = new URL("aya/", document.currentScript.src).href;
     const FILES = {
         stand: "aya_walk_stand.png",
         walk_down: "aya_walk_front.png",
