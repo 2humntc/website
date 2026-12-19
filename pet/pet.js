@@ -1,5 +1,4 @@
 (function () {
-    // ===== Same settings as pet.py =====
     const ART_FOLDER = "/pet/aya/";
     const FILES = {
         stand: "aya_walk_stand.png",
