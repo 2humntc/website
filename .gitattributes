@@ -1,8 +1,8 @@
 *.png filter=lfs diff=lfs merge=lfs -text
 pet/aya/*.png !filter !diff !merge
-event_imgs/**/*.png !filter !diff !merge
-imgs/**/*.png !filter !diff !merge
-flyers/**/*.png !filter !diff !merge
+event_imgs/** !filter !diff !merge
+imgs/** !filter !diff !merge
+flyers/** !filter !diff !merge
 *.gif filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text
 *.mp3 filter=lfs diff=lfs merge=lfs -text
