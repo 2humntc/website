@@ -20,11 +20,12 @@
   --bg-color: white;
 }
 
+/* ── Cursor settings ── */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  cursor: url('./cursor/kogasa/character.png') 0 0, auto !important;
+  cursor: url('./cursor/reimu/character.png') 0 0, auto !important;
 }
 
 p,
@@ -36,7 +37,7 @@ h5,
 h6,
 span,
 li {
-  cursor: url('./cursor/kogasa/character_select.png') 0 0, text !important;
+  cursor: url('./cursor/reimu/character_select.png') 0 0, text !important;
 }
 
 i,
@@ -50,8 +51,9 @@ img,
 .cal-nav-btn,
 .cal-cell.has-event,
 .cal-cell.has-event span {
-  cursor: url('./cursor/kogasa/character_pointer.png') 0 0, pointer !important;
+  cursor: url('./cursor/reimu/character_pointer.png') 0 0, pointer !important;
 }
+/* ── Cursor settings ── */
 
 .main {
   padding-bottom: 60px;
