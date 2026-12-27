@@ -1,8 +1,8 @@
 document.querySelector('.sidebar-updates').innerHTML = `
   <h2 class="sidebar-title">Updates</h2>
   <ul class="update-list">
-    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 16th, 2026</span>Eleventh Meeting</li>
-    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 11th, 2026</span>Eleventh Meeting</li>
+    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 16th, 2026</span>Thirteenth Meeting</li>
+    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 11th, 2026</span>Twelfth Meeting</li>
     <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 4th, 2026</span>Eleventh Meeting</li>
     <li><span class="update-date"><div data-i18n-html="nov">Nov.</div> 25, 2026</span>🦃Before Thanksgiving🦃</li>
     <li><span class="update-date"><div data-i18n-html="nov">Nov.</div> 13, 2026</span>Eighth meeting, thankfully, nothing unfortunate happened today!</li>
