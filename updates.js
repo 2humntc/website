@@ -35,7 +35,7 @@ document.querySelector('.sidebar-updates').innerHTML = `
   const sidebar = document.querySelector('.sidebar-updates');
   const list = sidebar.querySelector('.update-list');
   const button = sidebar.querySelector('.update-more-btn');
-  const visibleCount = 20;
+  const visibleCount = 25;
   const items = Array.from(list.children);
 
   if (items.length <= visibleCount) {

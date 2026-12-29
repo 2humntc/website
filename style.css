@@ -7,6 +7,15 @@
 /* ── This is for the font, import others if you want! ── */
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
 
+/* ── font style for Chinese characters ── */
+/* ── https://github.com/takushun-wu/WenYuanFonts ── */
+@import url('./fonts/WenYuanRounded/result.css');
+
+html:lang(zh-CN) body,
+html:lang(zh-CN) body :not(i):not([class*="fa-"]) {
+  font-family: "WenYuan Rounded", var(--font-family), sans-serif;
+}
+
 :root {
   --color-primary: #ffc7cb;
   --color-accent: #c08090;
@@ -165,7 +174,7 @@ body {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-accent);
-  margin-bottom: 14px;
+  margin-bottom: 6px;
 }
 
 .update-list {
@@ -201,6 +210,10 @@ body {
 .update-more-btn:hover {
   background: var(--color-accent);
   color: #fff;
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 .update-modal-open {

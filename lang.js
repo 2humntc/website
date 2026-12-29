@@ -19,15 +19,26 @@ async function loadDict(code) {
   return cache[code];
 }
 
+const defaults = new WeakMap();
+
+function original(el, slot, read) {
+  let slots = defaults.get(el);
+  if (!slots) defaults.set(el, slots = {});
+  if (!(slot in slots)) slots[slot] = read();
+  return slots[slot];
+}
+
 function applyTranslations(dict) {
   document.querySelectorAll("[data-i18n]").forEach(el => {
+    const base = original(el, "text", () => el.textContent);
     const v = dict[el.dataset.i18n];
-    if (typeof v === "string") el.textContent = v;
+    el.textContent = typeof v === "string" ? v : base;
   });
 
   document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const base = original(el, "html", () => el.innerHTML);
     const v = dict[el.dataset.i18nHtml];
-    if (typeof v === "string") el.innerHTML = v;
+    el.innerHTML = typeof v === "string" ? v : base;
   });
 
   document.querySelectorAll("[data-i18n-random]").forEach(el => {
@@ -40,7 +51,11 @@ function applyTranslations(dict) {
   document.querySelectorAll("[data-i18n-attr]").forEach(el => {
     el.dataset.i18nAttr.split(",").forEach(pair => {
       const [attr, key] = pair.split(":").map(s => s.trim());
-      if (typeof dict[key] === "string") el.setAttribute(attr, dict[key]);
+      const base = original(el, "attr:" + attr, () => el.getAttribute(attr));
+      const v = dict[key];
+      if (typeof v === "string") el.setAttribute(attr, v);
+      else if (base === null) el.removeAttribute(attr);
+      else el.setAttribute(attr, base);
     });
   });
 
