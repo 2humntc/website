@@ -1,6 +1,15 @@
 document.querySelector('.sidebar-updates').innerHTML = `
   <h2 class="sidebar-title">Updates</h2>
   <ul class="update-list">
+    <li><span class="update-date"><div data-i18n-html="jan">Jan.</div> 29th, 2026</span>Fifteenth meeting, it's a big one don't miss it!</li>
+    <li><span class="update-date"><div data-i18n-html="jan">Jan.</div> 22nd, 2026</span>First meeting of Spring 2027, Fourteenth meeting overall</li>
+    <li><span class="update-date"><div data-i18n-html="jan">Jan.</div> 1st, 2026</span>New Years Eve</li>
+    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 31th, 2026</span>New Years Eve</li>
+    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 31th, 2026</span>Comiket 109 ends</li>
+    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 29th, 2026</span>Comiket 109 commences</li>
+    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 25th, 2026</span>Merry Christmas!</li>
+    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 16th, 2026</span>Thirteenth Meeting</li>
+    <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 11th, 2026</span>Twelfth Meeting</li>
     <li><span class="update-date"><div data-i18n-html="dec">Dec.</div> 4th, 2026</span>Eleventh Meeting</li>
     <li><span class="update-date"><div data-i18n-html="nov">Nov.</div> 25, 2026</span>🦃Before Thanksgiving🦃</li>
     <li><span class="update-date"><div data-i18n-html="nov">Nov.</div> 13, 2026</span>Eighth meeting, thankfully, nothing unfortunate happened today!</li>
