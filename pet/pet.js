@@ -79,7 +79,7 @@
 
         function pickState() {
             if (drag) return;
-            const choices = ["stand", "stand", "stand", "stand", ...Object.keys(DIRS)];
+            const choices = ["stand", ...Object.keys(DIRS)];
             state = choices[Math.floor(Math.random() * choices.length)];
             i = 0;
         }
